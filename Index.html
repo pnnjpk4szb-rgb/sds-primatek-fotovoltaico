@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SDS & PRIMATEK | Configuratore Fotovoltaico</title>
+<style>
+:root{--t:#122026;--m:#66747b;--a:#16a36a;--a2:#0c7a4e;--l:#dde5e8;--s:0 12px 30px rgba(17,31,38,.09)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#eef8f3 0,#f5f7f8 260px);color:var(--t)}
+.w{max-width:760px;margin:auto;padding:24px 16px 48px}.brand{display:flex;justify-content:center;background:#fff;border-radius:18px;padding:14px;margin-bottom:16px;box-shadow:var(--s)}
+.brand img{max-width:300px;width:80%;height:auto}.hero{background:linear-gradient(135deg,#0d7f51,#18aa6d);color:#fff;border-radius:24px;padding:28px 22px;box-shadow:var(--s);margin-bottom:18px}
+.hero h1{margin:0 0 8px;font-size:30px}.hero p{margin:0;opacity:.94}.badge{display:inline-block;padding:6px 10px;border-radius:99px;background:#ffffff29;font-size:13px;margin-top:14px}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:var(--s)}.step{display:none}.step.active{display:block}h2{font-size:22px;margin:0 0 6px}.sub,.small{color:var(--m);font-size:14px}.small{font-size:12px}
+label{display:block;font-weight:650;margin:14px 0 7px}input,select,textarea{width:100%;padding:14px;border:1px solid var(--l);border-radius:14px;font-size:16px;background:#fff}
+.grid,.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid var(--l);border-radius:14px;padding:13px;cursor:pointer;font-weight:600;text-align:center}.choice.sel{border-color:var(--a);background:#ecf9f3;color:var(--a2)}
+.result{margin-top:14px;padding:16px;border-radius:16px;background:#eef8f3;border:1px solid #cfe9dc}.result strong{font-size:26px;color:var(--a2)}.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button,a.btn{flex:1;min-width:140px;border:0;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:750;cursor:pointer;text-decoration:none;text-align:center}.pri{background:var(--a);color:#fff}.sec{background:#edf1f2;color:var(--t)}
+.wa{background:#25D366;color:#083d20}.mail{background:#e8f0fe;color:#174ea6}.progress{height:8px;background:#dbe6e2;border-radius:99px;overflow:hidden;margin:12px 0 4px}.bar{height:100%;width:20%;background:var(--a);transition:.25s}
+.sum{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px solid #edf1f2}.sum strong{text-align:right}.rec{margin-top:16px;padding:18px;border-radius:18px;background:linear-gradient(135deg,#0d7f51,#18aa6d);color:#fff}
+.big{font-size:32px;font-weight:800}.saving{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.saving div{background:#ffffff24;border-radius:14px;padding:12px}.saving strong{display:block;font-size:20px}
+.hint{margin-top:10px;padding:12px;border-radius:14px;background:#fff7dc;color:#6f5b16;font-size:13px;border:1px solid #f1df9f}
+.contactline{text-align:center;color:var(--m);font-size:13px;margin:10px 0 0}.contactline a{color:var(--a2);text-decoration:none;font-weight:700}
+@media(max-width:560px){.grid,.choices{grid-template-columns:1fr}.hero h1{font-size:27px}.actions{flex-direction:column}.saving{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="brand">
+    <img src="https://www.sdsprimatek.com/wp-content/uploads/sds_logo.png" alt="SDS & PRIMATEK">
+  </div>
+  <section class="hero">
+    <h1>Scopri il fotovoltaico giusto per te ☀️</h1>
+    <p>In meno di un minuto ottieni una stima indicativa di potenza, accumulo e possibile risparmio. Poi puoi richiedere un contatto senza impegno.</p>
+    <span class="badge">Calcolo indicativo • nessun impegno</span>
+  </section>
+
+  <div class="card">
+    <div class="progress"><div id="bar" class="bar"></div></div>
+    <div class="small" id="pt">Passaggio 1 di 5</div>
+
+    <div class="step active" data-s="1">
+      <h2>Dove vuoi installarlo?</h2><div class="sub">Ci serve per capire la zona e organizzare il sopralluogo.</div>
+      <label>Comune</label><input id="comune" placeholder="Es. Cernusco sul Naviglio">
+      <label>CAP</label><input id="cap" inputmode="numeric" placeholder="20063">
+      <label>Tipo di immobile</label>
+      <select id="immobile"><option>Villa / casa indipendente</option><option>Villetta a schiera</option><option>Condominio</option><option>Azienda / capannone</option><option>Altro</option></select>
+      <div class="actions"><button class="pri" onclick="next()">Continua</button></div>
+    </div>
+
+    <div class="step" data-s="2">
+      <h2>Quanta energia usi?</h2><div class="sub">Se non conosci i kWh annui, va bene anche la spesa media.</div>
+      <div class="grid">
+        <div><label>Consumo annuo (kWh)</label><input id="consumo" inputmode="numeric" placeholder="Es. 4500"></div>
+        <div><label>Bolletta media mensile (€)</label><input id="bolletta" inputmode="decimal" placeholder="Es. 140"></div>
+      </div>
+      <label>Hai o avrai un'auto elettrica?</label>
+      <select id="ev"><option>No</option><option>Sì, già presente</option><option>Sì, in futuro</option></select>
+      <div class="actions"><button class="sec" onclick="prev()">Indietro</button><button class="pri" onclick="next()">Continua</button></div>
+    </div>
+
+    <div class="step" data-s="3">
+      <h2>Quanti pannelli possiamo prevedere?</h2><div class="sub">Ti suggeriamo noi una taglia in base ai consumi. Puoi comunque modificarla.</div>
+      <label>Numero pannelli</label><input id="pannelli" type="range" min="4" max="40" value="12" oninput="calc()">
+      <div class="result"><div><span id="np">12</span> pannelli × 460 W</div><strong id="pow">5,52 kWp</strong><div class="small" id="suggest"></div></div>
+      <button class="sec" style="width:100%;margin-top:10px" onclick="applySug()">Usa la taglia consigliata</button>
+      <label>Tipo di tetto</label>
+      <select id="tetto"><option>Tegole / coppi</option><option>Lamiera / pannello sandwich</option><option>Tetto piano</option><option>Non lo so</option></select>
+      <div class="actions"><button class="sec" onclick="prev()">Indietro</button><button class="pri" onclick="next()">Continua</button></div>
+    </div>
+
+    <div class="step" data-s="4">
+      <h2>Quanto accumulo vuoi?</h2><div class="sub">Scegli una taglia oppure lascia che la valutiamo noi.</div>
+      <div class="choices" id="bc">
+        <div class="choice sel" data-v="Da valutare">Da valutare</div><div class="choice" data-v="Nessun accumulo">Nessuno</div>
+        <div class="choice" data-v="5 kWh">5 kWh</div><div class="choice" data-v="10 kWh">10 kWh</div>
+        <div class="choice" data-v="15 kWh">15 kWh</div><div class="choice" data-v="20 kWh">20 kWh</div>
+      </div>
+      <label>Quando consumi di più?</label>
+      <select id="fascia"><option>Soprattutto di giorno</option><option>Soprattutto sera/notte</option><option>Distribuito tutto il giorno</option><option>Non saprei</option></select>
+      <div class="actions"><button class="sec" onclick="prev()">Indietro</button><button class="pri" onclick="next()">Continua</button></div>
+    </div>
+
+    <div class="step" data-s="5">
+      <h2>Come possiamo ricontattarti?</h2><div class="sub">Lascia i tuoi dati per ricevere una valutazione più precisa.</div>
+      <label>Nome e cognome</label><input id="nome" placeholder="Mario Rossi">
+      <label>Telefono</label><input id="telefono" inputmode="tel" placeholder="333 1234567">
+      <label>Email (facoltativa)</label><input id="email" type="email" placeholder="nome@email.it">
+      <div class="grid">
+        <div><label>Contatto preferito</label><select id="contatto"><option>WhatsApp</option><option>Telefono</option><option>Email</option></select></div>
+        <div><label>Quando?</label><select id="orario"><option>Indifferente</option><option>Mattina</option><option>Pomeriggio</option><option>Sera</option></select></div>
+      </div>
+      <label>Note</label><textarea id="note" rows="3" placeholder="Es. vorrei anche una wallbox..."></textarea>
+      <label style="font-weight:500"><input id="privacy" type="checkbox" style="width:auto;margin-right:8px">Acconsento a essere ricontattato per la richiesta di preventivo.</label>
+      <div class="actions"><button class="sec" onclick="prev()">Indietro</button><button class="pri" onclick="summary()">Vedi riepilogo</button></div>
+    </div>
+
+    <div class="step" data-s="6">
+      <h2>La tua configurazione indicativa</h2><div class="sub">Controlla i dati e invia la richiesta.</div>
+      <div id="summary"></div>
+      <div class="rec"><div class="small" style="color:#fff">Soluzione indicativa consigliata</div><div class="big" id="sp">—</div><div id="sb">Accumulo: —</div>
+        <div class="saving"><div>Produzione annua<strong id="prod">—</strong></div><div>Risparmio indicativo<strong id="save">—</strong></div></div>
+      </div>
+      <div class="hint">Stima preliminare: il dimensionamento definitivo dipende da esposizione, ombreggiamenti, superficie utile, profilo di consumo e sopralluogo tecnico.</div>
+      <div class="actions">
+        <button class="sec" onclick="go(5)">Modifica</button>
+        <a class="btn wa" id="wab" target="_blank" rel="noopener">Invia su WhatsApp</a>
+        <a class="btn mail" id="mailb">Invia via Email</a>
+      </div>
+      <div class="contactline">SDS & PRIMATEK • <a href="mailto:info@sdsprimatek.com">info@sdsprimatek.com</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let step=1,battery='Da valutare';const W=460,$=id=>document.getElementById(id),v=id=>$(id).value.trim();
+document.querySelectorAll('#bc .choice').forEach(e=>e.onclick=()=>{document.querySelectorAll('#bc .choice').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');battery=e.dataset.v});
+function calc(){let n=+v('pannelli'),k=(n*W/1000).toFixed(2).replace('.',',');$('np').textContent=n;$('pow').textContent=k+' kWp';sug()}
+function render(){document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'));document.querySelector(`[data-s="${step}"]`).classList.add('active');$('bar').style.width=Math.min(step,5)*20+'%';$('pt').textContent=step<=5?'Passaggio '+step+' di 5':'Riepilogo';window.scrollTo({top:0,behavior:'smooth'})}
+function next(){if(step<5){step++;render();sug()}} function prev(){if(step>1){step--;render()}} function go(n){step=n;render()}
+function cons(){let c=+v('consumo').replace(',','.');if(c>0)return c;let b=+v('bolletta').replace(',','.');return b>0?Math.round(b*12/.30):4500}
+function rp(){let total=cons()+(v('ev').includes('Sì')?1600:0),kw=Math.max(3,Math.min(15,total/1150*1.08));return Math.max(4,Math.min(40,Math.ceil(kw*1000/W)))}
+function sug(){if(!$('suggest'))return;let n=rp(),k=(n*W/1000).toFixed(2).replace('.',',');$('suggest').textContent='Taglia suggerita: circa '+n+' pannelli ('+k+' kWp)'}
+function applySug(){$('pannelli').value=rp();calc()}
+function rb(){let c=cons(),k=5;if(c>=5000)k=10;if(c>=8000)k=15;if(c>=11000)k=20;if(v('fascia')==='Soprattutto sera/notte'&&k<20)k+=5;if(v('ev').includes('Sì')&&k<20)k+=5;return Math.min(20,k)+' kWh'}
+function summary(){
+  if(!$('privacy').checked){alert('Per proseguire devi autorizzare il ricontatto.');return}
+  let n=+v('pannelli'),kn=n*W/1000,k=kn.toFixed(2).replace('.',','),bat=battery==='Da valutare'?rb()+' (consigliato)':battery,c=cons(),p=Math.round(kn*1150),self=Math.min(c,p*(bat.includes('Nessun')?.48:.72)),sav=Math.round(self*.30);
+  let d={'Cliente':v('nome')||'Non indicato','Telefono':v('telefono')||'Non indicato','Email':v('email')||'Non indicata','Contatto preferito':v('contatto'),'Orario preferito':v('orario'),'Zona':[v('comune'),v('cap')].filter(Boolean).join(' - ')||'Non indicata','Immobile':v('immobile'),'Consumo annuo stimato':c+' kWh','Bolletta media':v('bolletta')?'€ '+v('bolletta')+'/mese':'Non indicata','Auto elettrica':v('ev'),'Pannelli':n+' × '+W+' W','Tetto':v('tetto'),'Accumulo':bat,'Fascia consumi':v('fascia'),'Note':v('note')||'Nessuna'};
+  $('summary').innerHTML=Object.entries(d).map(([a,b])=>'<div class="sum"><span>'+a+'</span><strong>'+b+'</strong></div>').join('');
+  $('sp').textContent=k+' kWp';$('sb').textContent='Accumulo: '+bat;$('prod').textContent=p.toLocaleString('it-IT')+' kWh/anno';$('save').textContent='~ € '+sav.toLocaleString('it-IT')+'/anno';
+  let msg='NUOVA RICHIESTA FOTOVOLTAICO\\n\\n'+Object.entries(d).map(([a,b])=>a+': '+b).join('\\n')+'\\n\\nPotenza indicativa: '+k+' kWp\\nProduzione stimata: '+p.toLocaleString('it-IT')+' kWh/anno\\nRisparmio indicativo: circa € '+sav.toLocaleString('it-IT')+'/anno';
+  $('wab').href='https://wa.me/393491592834?text='+encodeURIComponent(msg);
+  $('mailb').href='mailto:info@sdsprimatek.com?subject='+encodeURIComponent('Nuova richiesta fotovoltaico - '+(v('nome')||'Cliente'))+'&body='+encodeURIComponent(msg);
+  step=6;render();
+}
+calc();['consumo','bolletta'].forEach(id=>$(id).addEventListener('input',sug));$('ev').addEventListener('change',sug);
+</script>
+</body>
+</html>
